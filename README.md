@@ -2,6 +2,8 @@
 
 whale-watch.ps1 与 whalelife-monitor 同步，检查宿主和本地 Edge TTS。不要重复注册守护任务。voice-idle-watch.ps1 处理 Breeze 闲置释放，核对监听进程并保护活动连接，与 studio-image 同步。Edge TTS 默认目录 D:\openai-edge-tts，端口 5050。安装器不启动任何服务。
 
+定时检查与登录检查共用互斥锁。脚本会将重启失败或达到重启上限的结果返回给计划任务。
+
 ## 安装与恢复
 
 2026.12.20 社区修改版，源自 [WhaleLife](https://github.com/iinukami/whalelife)。请保留许可与来源说明。对照版本为 core 0.1.16、gallery 0.1.4、vision 0.5.0、QQ 0.26.0、群聊 0.6.10、Studio 0.2.26。其他版本先手工合并。旧版本可在 before-20261220 标签查看。
