@@ -1,8 +1,0 @@
-﻿{
-  "name": "whalelife-patches-free-gpu",
-  "version": "1.0.0",
-  "description": "WhaleLife 显存仲裁：出图触发 / 空闲关闭 / 语音让位",
-  "main": "README.md",
-  "license": "MIT",
-  "scripts": {}
-}
