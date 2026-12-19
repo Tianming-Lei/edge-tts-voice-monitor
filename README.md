@@ -1,35 +1,27 @@
-# openai-edge-tts 语音服务监控（edge-tts-voice-monitor）
+# 语音与 WhaleLife 守护
 
-监控并自愈本地语音服务 openai-edge-tts（Flask + edge-tts，端口 5050）：
-WhaleLife 语音模块切到 openai 模式时由它出声。Flask 进程比 node 更容易偶发被杀，
-所以守护阈值比 WhaleLife 宽松（一小时 12 次），并且探活用 `/v1/models`——
-这个端点不碰微软网络，能区分"我们进程挂了"和"微软服务不可达"。
+whale-watch.ps1 与 whalelife-monitor 同步，检查宿主和本地 Edge TTS。不要重复注册守护任务。voice-idle-watch.ps1 处理 Breeze 闲置释放，核对监听进程并保护活动连接，与 studio-image 同步。Edge TTS 默认目录 D:\openai-edge-tts，端口 5050。安装器不启动任何服务。
 
-## 上游与依赖
+## 安装与恢复
 
-上游 WhaleLife 主库：https://github.com/iinukami/whalelife ｜ 服务本体部署在 `D:\openai-edge-tts`（venv + app/server.py）
+2026.12.20 社区修改版，源自 [WhaleLife](https://github.com/iinukami/whalelife)。请保留许可与来源说明。对照版本为 core 0.1.16、gallery 0.1.4、vision 0.5.0、QQ 0.26.0、群聊 0.6.10、Studio 0.2.26。其他版本先手工合并。旧版本可在 before-20261220 标签查看。
 
-## 文件
+下载本仓库 main 或 zip 分支内的模块压缩包，完整解压。在目录中打开 Windows PowerShell。先预检，再停止受影响的程序并应用。默认目录为 D:\whalelife 和 D:\ComfyUI。可用 -Root 和 -ComfyRoot 指定目标，启动器内置路径需另行核对。
 
-| 文件 | 作用 |
+```powershell
+.\apply.ps1 -DryRun
+.\apply.ps1
+.\verify.ps1
+```
+
+manifest.json 列出源文件、安装位置和已知版本哈希。发现未知版本会停止，不要绕过检查。脚本会备份改动文件到鲸鱼根目录下的 backups 并输出路径。需要回滚时先停止相关程序，再运行 .\apply.ps1 -Restore '对应备份目录'。多模块按安装逆序恢复。校验只能检查一致性，不能证明文件来源。安装后重新启动对应进程。
+
+## 对应文件
+
+| 仓库文件 | 安装位置 |
 |---|---|
-| `whale-watch.ps1` | 守护主循环：`Test-TtsAlive`（探 /v1/models）→ 双探 → 进程年龄保护 → 节流（`ttsRestarts` 独立计数，不挤占 WhaleLife 的 6 次/小时）→ 拉起；用 venv `python.exe -WindowStyle Hidden`（不要用 pythonw：venv 的 pythonw 是 trampoline，父进程无控制台时会带出可见窗口） |
-| `whale-watch-once.vbs` | 计划任务入口（每 5 分钟一次，与 WhaleLife 守护共用） |
-| `voice-idle-watch.ps1` | 语音闲置 300 秒关闭（下次说话自动拉起约 12 秒），释放显存给出图 |
-| `启动语音守护.vbs` / `停止语音引擎.bat` | 守护启停 |
-
-## 怎么装
-
-1. 脚本复制到 `D:\whalelife\`，服务本体放 `D:\openai-edge-tts\`（`venv\Scripts\python.exe + app\server.py`）；
-2. 守护走计划任务（见 whalelife-monitor 模块的 watchdog-on.bat，语音服务跟随同一标记 `logs\whale-watch.enabled`）；
-3. 停 WhaleLife 会把 5050 一并停掉（语音只给 WhaleLife 用，这是设计）。
-
-## 注意
-
-- 探活超时 6 秒；一小时内重启超过 12 次会放弃并弹提示，无脑调大只会掩盖问题。
-- 观察 `logs\whale-watch-state.json` 的 `ttsRestarts` 增长；若持续高频，说明服务本身不稳或服务平台在限流。
-- 当前 WhaleLife 实际出声走 Breeze(8139)（见语音插件配置）；5050 是切到 openai 模式才用的备选。
-
-## License
-
-MIT
+| voice-idle-watch.ps1 | voice-idle-watch.ps1 |
+| whale-watch-once.vbs | whale-watch-once.vbs |
+| whale-watch.ps1 | whale-watch.ps1 |
+| 停止语音引擎.bat | 停止语音引擎.bat |
+| 启动语音守护.vbs | 启动语音守护.vbs |
