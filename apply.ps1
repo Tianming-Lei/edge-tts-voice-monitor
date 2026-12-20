@@ -28,6 +28,7 @@ function Resolve-Child($base,$name){
 $m=Read-JsonFile (Join-Path $PSScriptRoot 'manifest.json')
 if(!$m.files.Count){throw 'Missing module entries'}
 $todo=@()
+$skipped=0
 if($Restore){
  $record=Read-JsonFile (Resolve-Child $Restore 'restore.json')
  if($record.module -ne $m.module){throw 'Wrong module backup'}
@@ -38,6 +39,11 @@ foreach($e in $m.files){
  if((Digest $src) -ne $e.sha256){throw "Damaged package: $path"}
  if($path.StartsWith('comfy/')){$dst=Resolve-Child $ComfyRoot $path.Substring(6)}
  else{$dst=Resolve-Child $Root $path}
+ if(!$Restore -and $e.optionalBase -and !(Test-Path -LiteralPath (Resolve-Child $Root $e.optionalBase) -PathType Leaf)){
+   $skipped++
+   Write-Output "Skipped optional file: $path"
+   continue
+ }
  $old=Digest $dst
  $wanted=$e.sha256
  if($VerifyOnly){
@@ -59,7 +65,7 @@ foreach($e in $m.files){
  }
  $todo+=@{path=$path;src=$src;dst=$dst;old=$old;wanted=$wanted}
 }
-if($VerifyOnly){Write-Output "Verified $($m.files.Count) files";return}
+if($VerifyOnly){Write-Output "Verified $($m.files.Count - $skipped) files";return}
 Write-Output "Pending changes: $($todo.Count)"
 if(!$todo.Count -or $DryRun){return}
 $backup=Resolve-Child $Root ('backups/module-'+[guid]::NewGuid().ToString('N'))
