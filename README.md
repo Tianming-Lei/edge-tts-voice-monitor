@@ -1,5 +1,12 @@
 # 语音与 WhaleLife 守护
 
+## 2026.12.20.2 更新与卸载
+
+安装后请保留本目录和鲸鱼 backups 下的安装记录。双击本包的 **卸载补丁.bat**，按编号选择匹配的安装记录，输入大写 YES 确认。自定义目录使用 PowerShell 运行 `.\remove-module.ps1 -Root '鲸鱼目录' -ComfyRoot 'ComfyUI目录'`。先关闭对应程序和守护任务，保留脚本供校验。多个包共享文件时按安装的逆序恢复。恢复前会再次备份，发现未知修改即停止。合集按整次安装还原。没有安装记录时不能自动还原手工覆盖的文件。
+
+本包包含拆分后的宿主及 Edge TTS 巡检和守护卸载菜单。需要全模块智能恢复时，请配套安装 whalelife-monitor 或使用合集。请勿重复注册计划任务。
+
+
 whale-watch.ps1 与 whalelife-monitor 同步，检查宿主和本地 Edge TTS。不要重复注册守护任务。voice-idle-watch.ps1 处理 Breeze 闲置释放，核对监听进程并保护活动连接，与 studio-image 同步。Edge TTS 默认目录 D:\openai-edge-tts，端口 5050。安装器不启动任何服务。
 
 定时检查与登录检查共用互斥锁。脚本会将重启失败或达到重启上限的结果返回给计划任务。
@@ -27,3 +34,7 @@ manifest.json 列出源文件、安装位置和已知版本哈希。发现未知
 | whale-watch.ps1 | whale-watch.ps1 |
 | 停止语音引擎.bat | 停止语音引擎.bat |
 | 启动语音守护.vbs | 启动语音守护.vbs |
+| watch-host.ps1 | watch-host.ps1 |
+| watch-edge.ps1 | watch-edge.ps1 |
+| remove-watch.ps1 | remove-watch.ps1 |
+| 卸载鲸鱼守护.bat | 卸载鲸鱼守护.bat |
