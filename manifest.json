@@ -1,6 +1,6 @@
 {
   "module": "edge-tts-voice-monitor",
-  "version": "2026.12.20.6",
+  "version": "2026.12.20.7",
   "files": [
     {
       "source": "voice-idle-watch.ps1",
@@ -89,11 +89,13 @@
         "04b77f52a862ba76c2d7ffa04223ef7f70f908c6666e9a604e8d64a2a2c6570b",
         "551bb1318cbceed640b2602efce8326dce232df6f58ee61b4bfa1257c37ccafb",
         "7559b9e5dac437082e6f4dcb8724faa9d0b6ab5beb8fd4945e1bbc969e44ff94",
+        "b6c03177ab7412b777275c023200897bba1717f55fc106dbb7127c8f55861e70",
         "bbb19691eb255ff4355876c9a4dd203074b276b74c35c9a13851e927b9b9b5fd",
+        "d5490d4db13a131e5a6fc5acee14c793dad4a1ca5c04a6979ced4f74299607d3",
         "dbc990ee6577d3eac46b4b4d4f20fbdbbcae9ec6eb14c123bed838e520b82e6f"
       ],
       "create": true,
-      "sha256": "bbb19691eb255ff4355876c9a4dd203074b276b74c35c9a13851e927b9b9b5fd"
+      "sha256": "b6c03177ab7412b777275c023200897bba1717f55fc106dbb7127c8f55861e70"
     },
     {
       "source": "卸载鲸鱼守护.bat",
@@ -113,6 +115,27 @@
       ],
       "create": true,
       "sha256": "296ca9eb70cef90645684b2e2eaaa2ce100badfd10618edeaf1fa8259bcd0ba5"
+    },
+    {
+      "source": "gpu-lease.ts",
+      "path": "plugins/voice/gpu-lease.ts",
+      "create": true,
+      "accept": [
+        "5d7164c29f685469ab60f0aa0f7a09fe106ea361b39fb11b34b6bde900308146"
+      ],
+      "optionalBase": "plugins/voice/shared.ts",
+      "sha256": "5d7164c29f685469ab60f0aa0f7a09fe106ea361b39fb11b34b6bde900308146"
+    },
+    {
+      "source": "voice-shared.ts",
+      "path": "plugins/voice/shared.ts",
+      "create": false,
+      "accept": [
+        "3e20f709bda86eefaea2ada1e0458a7eec992ad57b53b019ef1a6744b4c7fd1d",
+        "ba4626646346a9bbd10c4d47bb14fe99d11437b068f6728d3f8d04738d729feb"
+      ],
+      "optionalBase": "plugins/voice/shared.ts",
+      "sha256": "ba4626646346a9bbd10c4d47bb14fe99d11437b068f6728d3f8d04738d729feb"
     }
   ]
 }

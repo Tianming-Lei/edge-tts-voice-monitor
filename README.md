@@ -1,5 +1,15 @@
 # 语音与 WhaleLife 守护
 
+## 2026.12.20.7 本地推理内存保护
+
+针对内存不超过 24 GiB 的 Windows 电脑。建议同时更新 vision-plugin、studio-image、edge-tts-voice-monitor、whalelife-monitor 或使用八模块合集。更新后重载视觉、画室和语音插件，并重启显卡闲置守护。无需新计划任务。
+
+- 同一 Windows 会话内，本地 Ollama 的 qwen3.5:2b / 4b 识图、画室回环 ComfyUI 绘图和回环 Breeze 常规语音合成使用同一互斥锁。排队最多 60 秒，等待计入调用超时。独立客户端和其他工作流不受该锁约束。
+- 通过系统 PowerShell 检查 Windows 剩余提交额度。4B、2B、语音冷启动分别预留 7168、5120、5632 MiB，检测到已有对应服务进程时预留 2048 MiB。进程检测只是估计。余量不足最多再等 16 秒，仍不足则返回提示。识图模型空闲保留时间缩短到 12 秒，连续调用仍能复用。不会自动重发失败请求。
+- 显卡守护在本地推理占用锁或 Ollama 有活动连接时延后卸载。低内存保护可降低并发压力，不能保证消除推理引擎内部的批处理断言。未修改系统分页文件、驱动或 Ollama 程序。
+
+本机 Breeze 适配以 voice 0.15.0 为基准。未安装语音插件时跳过其两个文件，遇到未知版本则停止安装。网络语音不参与排队。
+
 ## 2026.12.20.6 Ollama 保活
 
 在鲸鱼目录的 PowerShell 中运行下列命令。使用已有 WhaleLifeWatch 登录和每 5 分钟巡检，不另建任务。首次部署请先安装同版本的 whalelife-monitor 或合集，按说明开启共享守护并启动鲸鱼。安装包默认不替你启用 Ollama，不修改登录快捷方式。
@@ -52,3 +62,5 @@ manifest.json 列出源文件、安装位置和已知版本哈希。发现未知
 | watch-edge.ps1 | watch-edge.ps1 |
 | remove-watch.ps1 | remove-watch.ps1 |
 | 卸载鲸鱼守护.bat | 卸载鲸鱼守护.bat |
+| gpu-lease.ts | plugins/voice/gpu-lease.ts |
+| voice-shared.ts | plugins/voice/shared.ts |
