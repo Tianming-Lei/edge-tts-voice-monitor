@@ -1,5 +1,18 @@
 # 语音与 WhaleLife 守护
 
+## 2026.12.20.6 Ollama 保活
+
+在鲸鱼目录的 PowerShell 中运行下列命令。使用已有 WhaleLifeWatch 登录和每 5 分钟巡检，不另建任务。首次部署请先安装同版本的 whalelife-monitor 或合集，按说明开启共享守护并启动鲸鱼。安装包默认不替你启用 Ollama，不修改登录快捷方式。
+
+```powershell
+.\watch-ollama.ps1 -Action Enable
+.\watch-ollama.ps1
+```
+
+- 依次查找当前用户的 Programs\Ollama 安装目录和 PATH 中的 ollama.exe。新启动前校验 Ollama Inc. 签名，仅监听 127.0.0.1:11434，禁用云端，使用 4096 上下文。请预先安装 qwen3.5:4b。此脚本不下载、预加载模型或修改鲸鱼的模型设置。
+- 手动停止鲸鱼并撤销启动标记后不再拉起服务。端口冲突、服务未就绪或缺少模型时只记录状态，不结束已有进程。每小时最多尝试启动 6 次，见 logs/ollama-watch.log。已有托盘自启时建议只保留一个启动入口。
+- 暂停用 `.\watch-ollama.ps1 -Action Pause`，恢复用 Enable。卸载鲸鱼守护.bat 的 8 号项仅移除 Ollama 保活，6 号项卸载全部守护。均保留模型和当前运行的 Ollama。搭配 QQ 保活时请一并升级 qq-keepalive。
+
 ## 2026.12.20.2 更新与卸载
 
 安装后请保留本目录和鲸鱼 backups 下的安装记录。双击本包的 **卸载补丁.bat**，按编号选择匹配的安装记录，输入大写 YES 确认。自定义目录使用 PowerShell 运行 `.\remove-module.ps1 -Root '鲸鱼目录' -ComfyRoot 'ComfyUI目录'`。先关闭对应程序和守护任务，保留脚本供校验。多个包共享文件时按安装的逆序恢复。恢复前会再次备份，发现未知修改即停止。合集按整次安装还原。没有安装记录时不能自动还原手工覆盖的文件。
@@ -31,6 +44,7 @@ manifest.json 列出源文件、安装位置和已知版本哈希。发现未知
 |---|---|
 | voice-idle-watch.ps1 | voice-idle-watch.ps1 |
 | whale-watch-once.vbs | whale-watch-once.vbs |
+| watch-ollama.ps1 | watch-ollama.ps1 |
 | whale-watch.ps1 | whale-watch.ps1 |
 | 停止语音引擎.bat | 停止语音引擎.bat |
 | 启动语音守护.vbs | 启动语音守护.vbs |
